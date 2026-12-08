@@ -3,8 +3,8 @@ package io.github.org4j.breaker;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import io.github.org4j.error.ErrorExceptionStatus;
-import io.github.org4j.error.GeneralException;
+import io.github.org4j.error.enums.ErrorExceptionStatus;
+import io.github.org4j.error.exception.GeneralException;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.time.Duration;
