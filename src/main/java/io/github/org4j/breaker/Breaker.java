@@ -1,6 +1,6 @@
 package io.github.org4j.breaker;
 
-import io.github.org4j.error.GeneralException;
+import io.github.org4j.error.exception.GeneralException;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
