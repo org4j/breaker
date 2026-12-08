@@ -66,7 +66,7 @@ public final class Breaker {
     if (openedAt == null) {
       return true;
     }
-      Instant now = clock.instant();
+    Instant now = clock.instant();
     if (!now.isBefore(openedAt.plus(config.probeAfter()))) {
       probing = true;
       openedAt = now;
@@ -194,7 +194,7 @@ public final class Breaker {
     if (openedAt == null) {
       return Duration.ZERO;
     }
-      Duration remaining = Duration.between(clock.instant(), openedAt.plus(config.probeAfter()));
+    Duration remaining = Duration.between(clock.instant(), openedAt.plus(config.probeAfter()));
     return remaining.isNegative() ? Duration.ZERO : remaining;
   }
 
@@ -232,7 +232,7 @@ public final class Breaker {
   }
 
   private GeneralException refused() {
-      Duration wait = remainingProbeDelay();
+    Duration wait = remainingProbeDelay();
     // Zero when the cooldown ended between tryAcquire and here; never tell a client to retry at
     // once.
     return new GeneralException(BreakerExceptionStatus.BREAKER_OPEN)

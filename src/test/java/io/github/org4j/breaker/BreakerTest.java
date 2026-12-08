@@ -104,7 +104,7 @@ class BreakerTest {
     void shedsCallsWithBreakerOpenAndTheRestOfTheCooldown() {
       open(breaker);
       clock.advance(Duration.ofSeconds(4));
-        AtomicBoolean ran = new AtomicBoolean();
+      AtomicBoolean ran = new AtomicBoolean();
 
       assertThatThrownBy(() -> breaker.run(() -> ran.set(true)))
           .isInstanceOfSatisfying(
@@ -198,8 +198,8 @@ class BreakerTest {
 
     @Test
     void runsAnActionWithNoResult() {
-        Breaker breaker = breaker(3, Duration.ofSeconds(5));
-        AtomicInteger count = new AtomicInteger();
+      Breaker breaker = breaker(3, Duration.ofSeconds(5));
+      AtomicInteger count = new AtomicInteger();
 
       breaker.run(count::incrementAndGet);
 
@@ -209,7 +209,7 @@ class BreakerTest {
 
     @Test
     void usesTheConfiguredPredicate() {
-        Breaker breaker =
+      Breaker breaker =
           BreakerConfig.of(1, Duration.ofSeconds(5))
               .withFailurePredicate(IllegalStateException.class::isInstance)
               .create(clock);
@@ -220,7 +220,7 @@ class BreakerTest {
 
     @Test
     void letsOneCallUseItsOwnPredicate() {
-        Breaker breaker = breaker(1, Duration.ofSeconds(5));
+      Breaker breaker = breaker(1, Duration.ofSeconds(5));
 
       assertThatThrownBy(
               () ->
@@ -235,7 +235,7 @@ class BreakerTest {
 
     @Test
     void recordsAnErrorByThePredicate() {
-        Breaker breaker = breaker(3, Duration.ofSeconds(5));
+      Breaker breaker = breaker(3, Duration.ofSeconds(5));
 
       breaker.recordError(new ResourceAccessException("read timed out"));
       assertThat(breaker.consecutiveFailures()).isEqualTo(1);
@@ -248,13 +248,13 @@ class BreakerTest {
 
     @Test
     void keepsItsCountsRightUnderContention() throws Exception {
-        Breaker breaker = breaker(5, Duration.ofMillis(50));
-        int threads = 16;
-        int iterations = 200;
-        CountDownLatch start = new CountDownLatch(1);
-        AtomicInteger admitted = new AtomicInteger();
-        AtomicInteger refused = new AtomicInteger();
-        ArrayList<Future<?>> futures = new ArrayList<>();
+      Breaker breaker = breaker(5, Duration.ofMillis(50));
+      int threads = 16;
+      int iterations = 200;
+      CountDownLatch start = new CountDownLatch(1);
+      AtomicInteger admitted = new AtomicInteger();
+      AtomicInteger refused = new AtomicInteger();
+      ArrayList<Future<?>> futures = new ArrayList<>();
 
       try (ExecutorService executor = Executors.newFixedThreadPool(threads)) {
         for (int t = 0; t < threads; t++) {
@@ -315,13 +315,15 @@ class BreakerTest {
 
     @Test
     void searchesTheWholeCauseChain() {
-        RuntimeException deep = new RuntimeException(new IllegalStateException(new IOException("broken pipe")));
+      RuntimeException deep =
+          new RuntimeException(new IllegalStateException(new IOException("broken pipe")));
       assertThat(BreakerPredicates.isFailure(deep)).isTrue();
 
-        IOException withCause = new IOException("read failed", new IllegalArgumentException("bad frame"));
+      IOException withCause =
+          new IOException("read failed", new IllegalArgumentException("bad frame"));
       assertThat(BreakerPredicates.isFailure(withCause)).isTrue();
 
-        RuntimeException wrappedClientError =
+      RuntimeException wrappedClientError =
           new RuntimeException(new HttpClientErrorException(HttpStatus.CONFLICT));
       assertThat(BreakerPredicates.isFailure(wrappedClientError)).isFalse();
     }
@@ -332,8 +334,9 @@ class BreakerTest {
 
     @Test
     void derivesProfilesFromABase() {
-        BreakerConfig base = BreakerConfig.of(5, Duration.ofSeconds(30));
-        BreakerConfig cards = base.withName("cards").withFailures(3).withProbeAfter(Duration.ofSeconds(3));
+      BreakerConfig base = BreakerConfig.of(5, Duration.ofSeconds(30));
+      BreakerConfig cards =
+          base.withName("cards").withFailures(3).withProbeAfter(Duration.ofSeconds(3));
 
       assertThat(base).isEqualTo(BreakerConfig.of(5, Duration.ofSeconds(30)));
       assertThat(cards.name()).isEqualTo("cards");
@@ -341,7 +344,7 @@ class BreakerTest {
       assertThat(cards.probeAfter()).isEqualTo(Duration.ofSeconds(3));
       assertThat(cards.failurePredicate()).isSameAs(base.failurePredicate());
 
-        Breaker breaker = cards.create(clock);
+      Breaker breaker = cards.create(clock);
       assertThat(breaker.config()).isSameAs(cards);
       assertThat(breaker.name()).isEqualTo("cards");
       assertThat(cards.create().isClosed()).isTrue();
@@ -349,7 +352,7 @@ class BreakerTest {
 
     @Test
     void defaultsTheNameAndThePredicate() {
-        BreakerConfig config = BreakerConfig.of(5, Duration.ofSeconds(30));
+      BreakerConfig config = BreakerConfig.of(5, Duration.ofSeconds(30));
 
       assertThat(config.name()).isEqualTo(BreakerConstants.DEFAULT_BREAKER_NAME);
       assertThat(config.failurePredicate().test(new ResourceAccessException("down"))).isTrue();
