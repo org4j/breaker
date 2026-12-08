@@ -49,7 +49,7 @@ public final class BreakerMeterBinder implements MeterBinder {
 
   @Override
   public void bindTo(MeterRegistry registry) {
-    var named = Tags.concat(tags, NAME_TAG, breaker.name());
+    Tags named = Tags.concat(tags, NAME_TAG, breaker.name());
 
     Gauge.builder(BREAKER_STATE_METRIC, breaker, b -> level(b.state()))
         .description("Circuit breaker state: 0 closed, 1 half-open, 2 open")
